@@ -73,3 +73,7 @@ speed; for trivial tasks use judgment.
 
 - 2026-12-12: Repo initialized (CLAUDE.md, .gitignore, .env.example). Node v24, Python
   3.11, Git 2.53 confirmed on the user's machine.
+- 2026-12-12: Next.js 16 app scaffolded in `/web` with shadcn/ui (button, card, table,
+  badge, sheet). Lint + build pass. `gh` CLI is not installed.
+  - C: drive was full (0 MB free). For npm, set per command:
+    `$env:npm_config_cache='D:\npm-cache'; $env:TEMP='D:\tmp'; $env:TMP='D:\tmp'`.
