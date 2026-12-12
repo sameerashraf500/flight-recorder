@@ -105,3 +105,9 @@ speed; for trivial tasks use judgment.
 - 2026-12-12: `POST /api/ingest` done and tested locally (401/400/413/200, upsert, cost
   rollup). The DB holds one sample run (id `11111111-...`) with 3 spans for UI work.
   C: drive still full: write long command output to `D:\tmp` files.
+- 2026-12-12: Python SDK in `/sdk` (package `flightrecorder`): `init`, `@trace`,
+  `record_llm`, `flush`, `shutdown`; background batching thread; 10 pytest tests pass.
+  Venv: `sdk\.venv` (install with `$env:PIP_CACHE_DIR='D:\pip-cache'`). Smoke-tested
+  against the live Vercel API (run "sdk-smoke-test: order status" in the DB).
+  SDK reads `FLIGHT_RECORDER_API_KEY` / `FLIGHT_RECORDER_ENDPOINT` from the environment
+  (it does not load `.env` itself).
