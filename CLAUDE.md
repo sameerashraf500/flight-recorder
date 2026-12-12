@@ -111,3 +111,9 @@ speed; for trivial tasks use judgment.
   against the live Vercel API (run "sdk-smoke-test: order status" in the DB).
   SDK reads `FLIGHT_RECORDER_API_KEY` / `FLIGHT_RECORDER_ENDPOINT` from the environment
   (it does not load `.env` itself).
+- 2026-12-12: Demo agent in `/demo` (research assistant: mock `web_search` tool + Groq
+  `openai/gpt-oss-20b`). `sdk\.venv\Scripts\python demo\run_many.py` runs 15 questions,
+  3 fail on purpose (tool timeout, empty search). Loads root `.env` (`GROQ_API_KEY`);
+  `FLIGHT_RECORDER_ENDPOINT` defaults to localhost:3000. Ran locally: 15 runs saved.
+  Start the dev server with `$env:TEMP='D:\tmp'` (C: full); the first ingest after start
+  can exceed the SDK's 5s timeout but still saves.

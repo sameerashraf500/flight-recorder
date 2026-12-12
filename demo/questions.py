@@ -1,0 +1,17 @@
+QUESTIONS = [
+    "What is an AI agent?",
+    "How do I reduce LLM API cost?",
+    "Why should I add observability to my agent?",
+    "What does the Python GIL change in 3.13?",
+    "When should I use asyncio in Python?",
+    "How do Postgres indexes affect write speed?",
+    "What is a connection pooler for Postgres?",
+    "How is LLM usage billed?",
+    "Does prompt caching make LLM calls cheaper?",
+    "How do I debug a slow agent?",
+    "What is p95 latency?",
+    "How should I break a big coding task into steps?",
+    "Can an agent call tools in a loop?",
+    "What should I log for every LLM call?",
+    "How do I measure the quality of agent answers?",
+]
