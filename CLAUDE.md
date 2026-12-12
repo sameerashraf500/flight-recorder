@@ -77,3 +77,6 @@ speed; for trivial tasks use judgment.
   badge, sheet). Lint + build pass. `gh` CLI is not installed.
   - C: drive was full (0 MB free). For npm, set per command:
     `$env:npm_config_cache='D:\npm-cache'; $env:TEMP='D:\tmp'; $env:TMP='D:\tmp'`.
+- 2026-12-12: GitHub repo https://github.com/sameerashraf500/flight-recorder (push via
+  Git Credential Manager works). Vercel deploys `main` automatically (root dir `web`):
+  https://web-ruby-rho-52.vercel.app
