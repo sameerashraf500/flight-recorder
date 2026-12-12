@@ -40,6 +40,21 @@ LLM-as-judge.
 - **spans**(id, run_id, parent_id, kind [`llm` | `tool` | `step`], name, input jsonb,
   output jsonb, tokens_in, tokens_out, cost_usd, error, started_at, ended_at)
 
+## Ingest API contract (`POST /api/ingest`)
+
+- Header `Authorization: Bearer <api key>`; the server hashes the key and looks up the project.
+- Body `{ "runs": [...], "spans": [...] }` (max 500 runs, 2000 spans, 1 MB). Snake_case fields.
+- run: `id` (uuid, made by SDK), `name`, `status` (`running|success|error`), `started_at`,
+  `ended_at?` (ISO 8601 with timezone).
+- span: `id`, `run_id`, `parent_id?`, `kind` (`llm|tool|step`), `name`, `model?` (only for
+  cost, not stored), `input?`, `output?`, `tokens_in?`, `tokens_out?`, `error?`,
+  `started_at`, `ended_at?`.
+- Upsert by id: send a run at start, send it again at end. A span's run must be in the
+  same batch or already saved. Cost comes from `web/lib/pricing.ts`; run totals are
+  recomputed from its spans.
+- Responses: 200 `{ok, runs, spans}`, 400 `{error, details}`, 401, 413, 500.
+- Test: `web/scripts/sample-run-start.json` then `sample-run-end.json` with `curl.exe`.
+
 ## How we work
 
 - Work in small steps. After each step: run it, test it, fix errors, then `git commit`
@@ -87,3 +102,6 @@ speed; for trivial tasks use judgment.
   seed created project "demo". `DATABASE_URL` is set in `web/.env.local` and in Vercel.
   The demo API key is in root `.env` as `FLIGHT_RECORDER_API_KEY` (only its hash is in
   the DB). Scripts in /web: `db:generate`, `db:migrate`, `db:seed`.
+- 2026-12-12: `POST /api/ingest` done and tested locally (401/400/413/200, upsert, cost
+  rollup). The DB holds one sample run (id `11111111-...`) with 3 spans for UI work.
+  C: drive still full: write long command output to `D:\tmp` files.
