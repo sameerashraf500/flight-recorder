@@ -11,7 +11,10 @@ LLM-as-judge.
 ## Stack (do not change without asking the user)
 
 - **Web app + API:** Next.js (App Router, TypeScript strict), Tailwind, shadcn/ui, Recharts
-- **Database:** Postgres on Neon (free tier), Drizzle ORM
+- **Database:** Postgres on Supabase (free tier), Drizzle ORM with the `postgres` (postgres-js)
+  driver. `DATABASE_URL` is the Supabase transaction pooler URL (port 6543), so the
+  client uses `prepare: false`. (Switched from Neon on 2026-12-12 at the user's request;
+  note the free tier pauses a project after 7 days without activity.)
 - **SDK:** Python package in `/sdk` (httpx), published later to PyPI
 - **LLM judge:** pluggable provider via env `JUDGE_PROVIDER` (`groq` default, `gemini` and
   `anthropic` optional). Groq uses its OpenAI-compatible endpoint with `GROQ_API_KEY`.

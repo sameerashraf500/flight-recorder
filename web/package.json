@@ -13,12 +13,12 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@neondatabase/serverless": "^1.2.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.91.0",
     "next": "16.5.1",
+    "postgres": "^4.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.24.1",
