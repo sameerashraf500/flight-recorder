@@ -83,3 +83,7 @@ speed; for trivial tasks use judgment.
 - 2026-12-12: GitHub repo https://github.com/sameerashraf500/flight-recorder (push via
   Git Credential Manager works). Vercel deploys `main` automatically (root dir `web`):
   https://web-ruby-rho-52.vercel.app
+- 2026-12-12: Database on Supabase. Migration `0000` applied (3 tables, indexes, FKs) and
+  seed created project "demo". `DATABASE_URL` is set in `web/.env.local` and in Vercel.
+  The demo API key is in root `.env` as `FLIGHT_RECORDER_API_KEY` (only its hash is in
+  the DB). Scripts in /web: `db:generate`, `db:migrate`, `db:seed`.
