@@ -117,3 +117,7 @@ speed; for trivial tasks use judgment.
   `FLIGHT_RECORDER_ENDPOINT` defaults to localhost:3000. Ran locally: 15 runs saved.
   Start the dev server with `$env:TEMP='D:\tmp'` (C: full); the first ingest after start
   can exceed the SDK's 5s timeout but still saves.
+- 2026-12-13: Runs list page `/runs` (server component, latest 100 runs, `<Suspense>` +
+  `connection()` because `cacheComponents` is on). Home links to it. Fixed the Geist font
+  (`--font-sans` pointed at itself). Run names link to `/runs/[id]` (not built yet).
+  If `npm run build` crashes in PowerShell (`npm.ps1` NullReference), run it via `cmd /c`.
