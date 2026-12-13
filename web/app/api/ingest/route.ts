@@ -1,8 +1,10 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { projects, runs, spans } from "@/db/schema";
 import { hashApiKey } from "@/lib/api-key";
+import { judgeRuns } from "@/lib/judge";
 import { computeCostUsd } from "@/lib/pricing";
 
 const MAX_BODY_BYTES = 1_000_000; // 1 MB
@@ -202,6 +204,10 @@ export async function POST(req: Request) {
     console.error("ingest failed", err);
     return error(500, "Could not save the batch");
   }
+
+  // Score finished runs with the LLM judge after the response is sent, so the SDK never waits.
+  const finished = batchRuns.filter((r) => r.status !== "running").map((r) => r.id);
+  if (finished.length > 0) after(() => judgeRuns(finished));
 
   return Response.json({ ok: true, runs: batchRuns.length, spans: batchSpans.length });
 }

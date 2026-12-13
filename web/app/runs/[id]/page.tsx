@@ -8,6 +8,7 @@ import { EvalScore, StatusBadge } from "@/components/run-badges";
 import { db } from "@/db";
 import { runs, spans } from "@/db/schema";
 import { formatCost, formatDuration } from "@/lib/format";
+import { treeOrder } from "@/lib/trace";
 
 import { Waterfall, type SpanRow } from "./waterfall";
 
@@ -89,38 +90,19 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-type Span = typeof spans.$inferSelect;
-
-// Depth-first order (parent, then its children by start time), so the list reads like a tree.
-// A span whose parent is missing is shown as a root.
-function toRows(all: Span[], runStart: number): SpanRow[] {
-  const ids = new Set(all.map((s) => s.id));
-  const children = new Map<string | null, Span[]>();
-  for (const s of all) {
-    const key = s.parentId && ids.has(s.parentId) ? s.parentId : null;
-    children.set(key, [...(children.get(key) ?? []), s]);
-  }
-
-  const out: SpanRow[] = [];
-  const visit = (parent: string | null, depth: number) => {
-    for (const s of children.get(parent) ?? []) {
-      out.push({
-        id: s.id,
-        kind: s.kind,
-        name: s.name,
-        depth,
-        offsetMs: s.startedAt.getTime() - runStart,
-        durationMs: s.endedAt ? s.endedAt.getTime() - s.startedAt.getTime() : null,
-        tokensIn: s.tokensIn,
-        tokensOut: s.tokensOut,
-        costUsd: s.costUsd,
-        error: s.error,
-        input: s.input,
-        output: s.output,
-      });
-      visit(s.id, depth + 1);
-    }
-  };
-  visit(null, 0);
-  return out;
+function toRows(all: (typeof spans.$inferSelect)[], runStart: number): SpanRow[] {
+  return treeOrder(all).map(({ span: s, depth }) => ({
+    id: s.id,
+    kind: s.kind,
+    name: s.name,
+    depth,
+    offsetMs: s.startedAt.getTime() - runStart,
+    durationMs: s.endedAt ? s.endedAt.getTime() - s.startedAt.getTime() : null,
+    tokensIn: s.tokensIn,
+    tokensOut: s.tokensOut,
+    costUsd: s.costUsd,
+    error: s.error,
+    input: s.input,
+    output: s.output,
+  }));
 }

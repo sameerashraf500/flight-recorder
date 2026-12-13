@@ -125,3 +125,8 @@ speed; for trivial tasks use judgment.
   bars by kind, red on error) and a Sheet side panel with timing, tokens, cost, error,
   input/output JSON. Client part in `app/runs/[id]/waterfall.tsx`; badges shared in
   `components/run-badges.tsx`. Invalid or unknown ids give 404.
+- 2026-12-13: LLM judge in `web/lib/judge.ts` (Groq `openai/gpt-oss-120b`, JSON
+  `{score, reason}`, retries on 429). Ingest calls it with `after()` for runs that arrive
+  finished and unscored. `npm run eval:backfill` scores old runs. Only `JUDGE_PROVIDER=groq`
+  is implemented (gemini/anthropic log an error). `GROQ_API_KEY` + `JUDGE_PROVIDER` are in
+  `web/.env.local`; Vercel needs them too. Tested locally: 32 runs scored (errors ~2/10).
