@@ -1,7 +1,10 @@
 export function formatDuration(start: Date, end: Date | null): string {
   if (!end) return "—";
-  const ms = end.getTime() - start.getTime();
-  if (ms < 1000) return `${ms} ms`;
+  return formatMs(end.getTime() - start.getTime());
+}
+
+export function formatMs(ms: number): string {
+  if (ms < 1000) return `${Math.round(ms)} ms`;
   const s = ms / 1000;
   if (s < 60) return `${s.toFixed(2)} s`;
   return `${Math.floor(s / 60)}m ${Math.round(s % 60)}s`;

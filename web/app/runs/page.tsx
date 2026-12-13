@@ -4,7 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { Badge } from "@/components/ui/badge";
+import { EvalScore, StatusBadge } from "@/components/run-badges";
 import {
   Table,
   TableBody,
@@ -16,7 +16,6 @@ import {
 import { db } from "@/db";
 import { runs } from "@/db/schema";
 import { formatAgo, formatCost, formatDuration } from "@/lib/format";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Runs · Flight Recorder" };
 
@@ -99,32 +98,5 @@ async function RunsTable() {
         </TableBody>
       </Table>
     </div>
-  );
-}
-
-function StatusBadge({ status }: { status: string }) {
-  if (status === "error") return <Badge variant="destructive">error</Badge>;
-  if (status === "success") {
-    return (
-      <Badge variant="outline" className="border-emerald-600/40 text-emerald-700 dark:text-emerald-400">
-        success
-      </Badge>
-    );
-  }
-  return <Badge variant="secondary">{status}</Badge>;
-}
-
-function EvalScore({ score, reason }: { score: number | null; reason: string | null }) {
-  if (score === null) return <span className="text-muted-foreground">—</span>;
-  return (
-    <span
-      title={reason ?? undefined}
-      className={cn(
-        "font-medium tabular-nums",
-        score >= 8 ? "text-emerald-700 dark:text-emerald-400" : score >= 5 ? "text-amber-600" : "text-red-600",
-      )}
-    >
-      {score}/10
-    </span>
   );
 }

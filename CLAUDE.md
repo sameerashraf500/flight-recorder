@@ -119,5 +119,9 @@ speed; for trivial tasks use judgment.
   can exceed the SDK's 5s timeout but still saves.
 - 2026-12-13: Runs list page `/runs` (server component, latest 100 runs, `<Suspense>` +
   `connection()` because `cacheComponents` is on). Home links to it. Fixed the Geist font
-  (`--font-sans` pointed at itself). Run names link to `/runs/[id]` (not built yet).
+  (`--font-sans` pointed at itself).
   If `npm run build` crashes in PowerShell (`npm.ps1` NullReference), run it via `cmd /c`.
+- 2026-12-13: Run detail page `/runs/[id]`: run facts, waterfall (spans in tree order,
+  bars by kind, red on error) and a Sheet side panel with timing, tokens, cost, error,
+  input/output JSON. Client part in `app/runs/[id]/waterfall.tsx`; badges shared in
+  `components/run-badges.tsx`. Invalid or unknown ids give 404.
